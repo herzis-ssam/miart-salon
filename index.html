@@ -162,9 +162,9 @@ body{padding-bottom:84px}
     <div><b>100명</b><span>모델 작업 (피어온 현장)</span></div>
     <div><b>1:1</b><span>모델마다 바로 피드백</span></div>
     <div><b>원하는 요일</b><span>예약제로 직접 선택</span></div>
-    <div><b>월 3회</b><span>씨앗 교육과정 · 1년</span></div>
+    <div><b>월 3회</b><span>씨앗 교육과정 · 3개월</span></div>
   </div>
-  <p class="sep"><b>씨앗 교육과정을 함께 진행합니다.</b> 평일에는 원하는 요일에 모델 작업과 1:1 피드백, <b>한 달에 세 번</b> 씨앗 교육과정으로 기술(펌·컬러)·서비스·마케팅 수업과 마케팅 점검을 합니다. 모델 작업은 약 12주(주 8~9명), 씨앗 교육과정은 1년 과정으로 수료 후에도 이어집니다.</p>
+  <p class="sep"><b>씨앗 교육과정을 함께 진행합니다.</b> 평일에는 원하는 요일에 모델 작업과 1:1 피드백, <b>한 달에 세 번</b> 씨앗 교육과정으로 기술(펌·컬러)·서비스·마케팅 수업과 마케팅 점검을 합니다. 모델 작업 약 12주(주 8~9명)와 씨앗 교육과정 3개월(총 9회)이 같은 기간에 함께 진행됩니다.</p>
 </header>
 
 <nav class="sec" aria-label="목차">
@@ -255,9 +255,9 @@ body{padding-bottom:84px}
 </section>
 
 <section id="theory">
-  <div class="eyebrow">Seed course · 3 times a month</div>
-  <h2>씨앗 교육과정 · 월 3회</h2>
-  <p class="lead">모델 작업과 함께 듣는 1년 교육입니다. 한 달에 두 번은 수업, 한 번은 마케팅 점검(3·6·9·12월은 분기 실적 보고·피드백)입니다. 기술은 원장, 서비스·마케팅은 대표, 두피·스파와 AI는 외부 강사가 맡습니다.</p>
+  <div class="eyebrow">Seed course · 3 months</div>
+  <h2>씨앗 교육과정 · 3개월 · 월 3회</h2>
+  <p class="lead">모델 작업과 함께 듣는 3개월(총 9회) 교육입니다. 한 달에 두 번은 수업, 한 번은 마케팅 점검이고, 마지막 달에는 3개월 실적 보고·피드백을 합니다. 기술은 원장, 서비스·마케팅은 대표, 두피·스파와 AI는 외부 강사가 맡습니다.</p>
   <div class="legend2" id="lg2"></div>
   <div class="yr" id="yr"></div>
 </section>
@@ -297,7 +297,7 @@ body{padding-bottom:84px}
         <li>실습살롱 <b>모델 작업 100명</b> (피어온 현장)</li>
         <li>모델마다 <b>1:1 피드백</b> · 피드백 시트·성장노트</li>
         <li><b>6단계 교육과정</b> (맞이·상담 → 일반펌 → 컬러 → 열펌·클리닉 → 두피+스파 → 실전·승급 테스트)</li>
-        <li><b>씨앗 교육과정</b> · 1년 연간 교육 (월 3회, 1년 36회)</li>
+        <li><b>씨앗 교육과정</b> · 3개월 (월 3회, 총 9회)</li>
         <li><b>군부대 미용 봉사</b></li>
         <li>실습 재료</li>
       </ul>
@@ -375,7 +375,7 @@ var P=[
  [2,2,"chk","2월 마케팅 점검",CK],
  [3,0,"perm","사모님 컷 + 펌","4050 고객이 원하는 단정하고 볼륨 있는 컷+펌"],
  [3,1,"spa","두피 타입별 제품 선정 · 상담 스킬","건성·지성·민감·비듬 진단, 아베다 제품 처방, 홈케어 상담"],
- [3,2,"rep","1분기 실적 보고 · 피드백","디자이너별 3개월 실적 발표, 1분기 목표(월 90명·500만) 결과, 마케팅 점검 포함, 2분기 개인 목표"],
+ [3,2,"rep","3개월 실적 보고 · 피드백","디자이너별 3개월 실적 발표, 1분기 목표(월 90명·500만) 결과, 마케팅 점검 포함, 2분기 개인 목표"],
  [4,0,"perm","중단발 컷 + 펌","중단발 커트 + 펌, 손질 쉬운 컬"],
  [4,1,"mkt","인스타 마케팅","릴스·피드, 전후 사진, 해시태그"],
  [4,2,"chk","4월 마케팅 점검",CK],
@@ -405,10 +405,10 @@ var P=[
  [12,2,"test","승급식 · 연말 리뷰","단계 승급, 디플로마 수여"]];
 var HOL={"2-7":1};
 function suns(m){var r=[],d=new Date(2027,m-1,1);while(d.getMonth()===m-1){if(d.getDay()===0&&!HOL[m+"-"+d.getDate()])r.push(d.getDate());d.setDate(d.getDate()+1)}return r}
-document.getElementById("lg2").innerHTML=Object.keys(T).map(function(k){return '<span><i style="background:'+T[k].c+'"></i>'+T[k].n+'</span>'}).join("");
+document.getElementById("lg2").innerHTML=Object.keys(T).filter(function(k){return P.some(function(p){return p[0]<=3&&p[2]===k})}).map(function(k){return '<span><i style="background:'+T[k].c+'"></i>'+T[k].n+'</span>'}).join("");
 var h="",no=0;
-for(var m=1;m<=12;m++){var su=suns(m),items=P.filter(function(p){return p[0]===m}).map(function(p){var d=p[1]===0?su[0]:(p[1]===1?(su.length>=4?su[2]:su[1]):su[su.length-1]);return [d,p]}).sort(function(a,b){return a[0]-b[0]});
- h+='<div class="ym"><h4>'+m+'월</h4><ul>'+items.map(function(x){no++;var p=x[1];return '<li style="--c:'+T[p[2]].c+'"><span class="t">'+no+'회 · '+T[p[2]].n+'</span><span class="w">'+p[3]+'</span></li>'}).join("")+'</ul></div>';}
+for(var m=1;m<=3;m++){var su=suns(m),items=P.filter(function(p){return p[0]===m}).map(function(p){var d=p[1]===0?su[0]:(p[1]===1?(su.length>=4?su[2]:su[1]):su[su.length-1]);return [d,p]}).sort(function(a,b){return a[0]-b[0]});
+ h+='<div class="ym"><h4>'+m+'개월차</h4><ul>'+items.map(function(x){no++;var p=x[1];return '<li style="--c:'+T[p[2]].c+'"><span class="t">'+no+'회 · '+T[p[2]].n+'</span><span class="w">'+p[3]+'</span></li>'}).join("")+'</ul></div>';}
 document.getElementById("yr").innerHTML=h;
 </script>
 
