@@ -347,7 +347,7 @@ body{padding-bottom:84px}
     e.preventDefault();
     if(!document.getElementById('ap-ok').checked){o.textContent='개인정보 동의(필수)에 체크해 주세요.';return;}
     var ph=f.phone.value.replace(/\D/g,'');
-    if(!/^01[016789]d{7,8}$/.test(ph)){o.textContent='휴대폰 번호를 다시 확인해 주세요.';return;}
+    if(!/^01[016789]\d{7,8}$/.test(ph)){o.textContent='휴대폰 번호를 다시 확인해 주세요.';return;}
     var days=[].map.call(f.querySelectorAll('input[name=days]:checked'),function(x){return x.value}).join('');
     var msg='[실습살롱반 신청] 면허 '+f.license.value+' · '+f.miart.value+' · 희망요일 '+(days||'-')+' · '+f.time.value+' · 진로 '+f.goal.value+(f.message.value.trim()?' / '+f.message.value.trim():'');
     var p=new URLSearchParams();
